@@ -5,7 +5,8 @@ ARG KERNEL
 FROM ghcr.io/get-aurora-dev/common:latest AS common
 
 #if defined(NVIDIA)
-FROM ghcr.io/ublue-os/akmods-nvidia${NVIDIA_FLAVOR}:coreos-stable-${FEDORA_MAJOR_VERSION}-${KERNEL} AS akmods-nvidia
+# /* TODO: Switch back to stable when released */
+FROM ghcr.io/ublue-os/akmods-nvidia${NVIDIA_FLAVOR}:coreos-testing-${FEDORA_MAJOR_VERSION}-${KERNEL} AS akmods-nvidia
 #endif
 
 # /* Allow build scripts to be referenced without being copied into the final image */
