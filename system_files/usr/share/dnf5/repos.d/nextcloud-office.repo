@@ -1,0 +1,8 @@
+[nextcloud-office]
+name=Nextcloud Office
+baseurl=https://download.nextcloud.com/office/repo/rpm/stable/$basearch
+enabled=0
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://download.nextcloud.com/office/repo/nextcloud-office.asc
+includepkgs=nextcloud-office-desktopeditors

@@ -25,7 +25,7 @@ cp -avf "/ctx/system_files"/. /
 # download docker desktop rpm
 curl --retry 3 -Lo "/tmp/docker-desktop-x86_64.rpm" "https://desktop.docker.com/linux/main/amd64/docker-desktop-x86_64.rpm?utm_source=docker"
 # install docker desktop
-dnf5 install -y "/tmp/docker-desktop-x86_64.rpm"
+dnf5 -y install "/tmp/docker-desktop-x86_64.rpm"
 # Register path symlink
 cat >/usr/lib/tmpfiles.d/docker-desktop.conf <<EOF
 d /var/usrlocal/bin 0755 root root - -
@@ -34,23 +34,15 @@ L /var/usrlocal/bin/docker - - - - /usr/bin/docker
 EOF
 
 # this installs waydroid
-dnf5 install -y waydroid
+dnf5 -y install waydroid
 sed -i~ -E 's/=.\$\(command -v (nft|ip6?tables-legacy).*/=/g' /usr/lib/waydroid/data/scripts/waydroid-net.sh
 echo "import \"/usr/share/ublue-os/just/82-bazzite-waydroid.just\"" >> /usr/share/ublue-os/just/00-entry.just
 cat >/usr/lib/tmpfiles.d/waydroid.conf <<EOF
 d /var/lib/waydroid 0755 root root - -
 EOF
 
-tee /etc/yum.repos.d/nextcloud-office.repo <<'EOF'
-[nextcloud-office]
-name=Nextcloud Office
-baseurl=https://download.nextcloud.com/office/repo/rpm/stable/$basearch
-enabled=1
-gpgcheck=1
-repo_gpgcheck=1
-gpgkey=https://download.nextcloud.com/office/repo/nextcloud-office.asc
-EOF
-dnf5 install -y nextcloud-office-desktopeditors
+# Install Nextcloud branded version of Euro Office
+dnf5 -y install --enablerepo='nextcloud-office' nextcloud-office-desktopeditors
 
 # this adss unity repo installs unityhub
 # add unity repo
@@ -63,7 +55,7 @@ dnf5 install -y nextcloud-office-desktopeditors
 #sed -i 's@enabled=1@enabled=0@g' /etc/yum.repos.d/unityhub.repo
 
 # Remove Aurora Preferences since they do not work properly on the custom image
-dnf5 remove -y kcm_ublue
+dnf5 -y remove kcm_ublue
 
 # Use a COPR Example:
 #

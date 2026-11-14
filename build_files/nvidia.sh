@@ -8,9 +8,6 @@ set -ouex pipefail
 
 # Copied from https://github.com/ublue-os/aurora/blob/main/build_files/base/03-install-kernel-akmods.sh
 
-# Not available for Fedora 43 yet
-dnf config-manager setopt excludepkgs=golang-github-nvidia-container-toolkit
-
 # Install Nvidia RPMs
 IMAGE_NAME="kinoite" AKMODNV_PATH="/tmp/rpms/nvidia" MULTILIB=0 /tmp/rpms/nvidia/ublue-os/nvidia-install.sh
 rm -f /usr/share/vulkan/icd.d/nouveau_icd.*.json
