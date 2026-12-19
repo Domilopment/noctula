@@ -11,7 +11,7 @@ IMAGE_DOCUMENTATION_URL="https://github.com/Domilopment/noctula"
 IMAGE_SUPPORT_URL="https://github.com/Domilopment/noctula/issues"
 IMAGE_BUG_SUPPORT_URL="https://github.com/Domilopment/noctula/issues"
 IMAGE_CODE_NAME="Nightfall"
-IMAGE_VERSION="${IMAGE_VERSION:-00.00000000}"
+BUILD_VERSION="${BUILD_VERSION:-00.00000000}"
 
 OS_RELEASE="/usr/lib/os-release"
 
@@ -53,13 +53,13 @@ source /usr/lib/os-release
 # Rewrite os-release fields to reflect the Noctula branding and identity.
 cat > ${OS_RELEASE} << EOF
 NAME="${IMAGE_PRETTY_NAME}"
-VERSION="${IMAGE_VERSION}"
+VERSION="${BUILD_VERSION}"
 RELEASE_TYPE="${RELEASE_TYPE}"
 ID=${IMAGE_PRETTY_NAME,,}
 ID_LIKE="${IMAGE_LIKE}"
 VERSION_ID=${FEDORA_MAJOR_VERSION}
 VERSION_CODENAME="${IMAGE_CODE_NAME^}"
-PRETTY_NAME="${IMAGE_PRETTY_NAME} (Version: ${IMAGE_VERSION})"
+PRETTY_NAME="${IMAGE_PRETTY_NAME} (Version: ${BUILD_VERSION})"
 ANSI_COLOR="${ANSI_COLOR}"
 LOGO=${LOGO}
 CPE_NAME="cpe:/o:domilopment:${IMAGE_PRETTY_NAME,,}:${FEDORA_MAJOR_VERSION}"
@@ -73,9 +73,9 @@ VARIANT="${IMAGE_TAG^} Stream"
 VARIANT_ID=${IMAGE_NAME}
 OSTREE_VERSION='${OSTREE_VERSION}'
 BUILD_ID="${SHA_HEAD_SHORT}"
-BOOTLOADER_NAME="${IMAGE_PRETTY_NAME} (${IMAGE_VERSION})"
+BOOTLOADER_NAME="${IMAGE_PRETTY_NAME} (${BUILD_VERSION})"
 IMAGE_ID="${IMAGE_NAME}"
-IMAGE_VERSION="${IMAGE_VERSION}"
+IMAGE_VERSION="${BUILD_VERSION}"
 EOF
 
 # Ensure grub2-mkconfig uses "Noctula" as the distributor name.

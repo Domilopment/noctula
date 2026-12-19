@@ -31,7 +31,7 @@ ARG IMAGE_NAME="noctula"
 ARG IMAGE_VENDOR="domilopment"
 ARG IMAGE_TAG="latest"
 ARG SHA_HEAD_SHORT=""
-ARG IMAGE_VERSION=""
+ARG BUILD_VERSION=""
 
 # /* ## [IM]MUTABLE /opt */
 # /* # Some bootable images, like Fedora, have /opt symlinked to /var/opt, in order to */

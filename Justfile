@@ -119,7 +119,7 @@ build $target_image=image_name $tag=default_tag:
             image_version="${tag}-${fedora_version}.${DATE}-${GIT_SHA}"
         fi
 
-        BUILD_ARGS+=("--build-arg" "IMAGE_VERSION=${image_version}")
+        BUILD_ARGS+=("--build-arg" "BUILD_VERSION=${image_version}")
         BUILD_ARGS+=("--build-arg" "SHA_HEAD_SHORT=${GIT_SHA}")
 
         LABELS+=("--label" "io.artifacthub.package.readme-url=https://raw.githubusercontent.com/{{ repo_organization }}/{{ image_name }}/${GIT_SHA}/README.md")
