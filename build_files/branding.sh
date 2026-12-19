@@ -13,6 +13,10 @@ BUG_SUPPORT_URL="https://github.com/Domilopment/noctula/issues"
 CODE_NAME="Nightfall"
 VERSION="${VERSION:-00.00000000}"
 
+OS_RELEASE="/usr/lib/os-release"
+
+trap 'cat ${OS_RELEASE}' EXIT
+
 IMAGE_INFO="/usr/share/ublue-os/image-info.json"
 IMAGE_REF="ostree-image-signed:docker://ghcr.io/$IMAGE_VENDOR/$IMAGE_NAME"
 
@@ -24,6 +28,7 @@ if [[ "${IMAGE_NAME}" =~ nvidia ]]; then
     image_flavor="nvidia"
 fi
 
+mkdir -p "$(dirname $IMAGE_INFO)"
 cat >$IMAGE_INFO << EOF
 {
   "image-name": "$IMAGE_NAME",
@@ -46,29 +51,29 @@ EOF
 source /usr/lib/os-release
 
 # Rewrite os-release fields to reflect the Noctula branding and identity.
-tee /usr/lib/os-release << EOF
+cat > ${OS_RELEASE} << EOF
 NAME="${IMAGE_PRETTY_NAME}"
 VERSION="${VERSION}"
-RELEASE_TYPE=${RELEASE_TYPE}
-ID=${IMAGE_PRETTY_NAME,}
+RELEASE_TYPE="${RELEASE_TYPE}"
+ID=${IMAGE_PRETTY_NAME,,}
 ID_LIKE="${IMAGE_LIKE}"
-VERSION_ID=${VERSION_ID}
+VERSION_ID=${FEDORA_MAJOR_VERSION}
 VERSION_CODENAME="${CODE_NAME^}"
 PRETTY_NAME="${IMAGE_PRETTY_NAME} (Version: ${VERSION})"
-ANSI_COLOR="0;38;2;60;110;180"
-LOGO=fedora-logo-icon
-CPE_NAME="cpe:/o:domilopment:${IMAGE_PRETTY_NAME,}"
+ANSI_COLOR="${ANSI_COLOR}"
+LOGO=${LOGO}
+CPE_NAME="cpe:/o:domilopment:${IMAGE_PRETTY_NAME,,}:${FEDORA_MAJOR_VERSION}"
 DEFAULT_HOSTNAME="${IMAGE_PRETTY_NAME,}"
 HOME_URL="${HOME_URL}"
 DOCUMENTATION_URL="${DOCUMENTATION_URL}"
 SUPPORT_URL="${SUPPORT_URL}"
 BUG_REPORT_URL="${BUG_SUPPORT_URL}"
 SUPPORT_END=${SUPPORT_END}
-VARIANT="KDE"
+VARIANT="${IMAGE_TAG^} Stream"
 VARIANT_ID=${IMAGE_NAME}
-OSTREE_VERSION='${VERSION}'
+OSTREE_VERSION='${OSTREE_VERSION}'
 BUILD_ID="${SHA_HEAD_SHORT}"
-BOOTLOADER_NAME="${IMAGE_PRETTY_NAME} ${VERSION_PRETTY}"
+BOOTLOADER_NAME="${IMAGE_PRETTY_NAME} (${VERSION})"
 IMAGE_ID="${IMAGE_NAME}"
 IMAGE_VERSION="${VERSION}"
 EOF
