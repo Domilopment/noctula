@@ -6,12 +6,12 @@ set -ouex pipefail
 
 IMAGE_PRETTY_NAME="Noctula"
 IMAGE_LIKE="fedora"
-HOME_URL="https://github.com/Domilopment/noctula"
-DOCUMENTATION_URL="https://github.com/Domilopment/noctula"
-SUPPORT_URL="https://github.com/Domilopment/noctula/issues"
-BUG_SUPPORT_URL="https://github.com/Domilopment/noctula/issues"
-CODE_NAME="Nightfall"
-VERSION="${VERSION:-00.00000000}"
+IMAGE_HOME_URL="https://github.com/Domilopment/noctula"
+IMAGE_DOCUMENTATION_URL="https://github.com/Domilopment/noctula"
+IMAGE_SUPPORT_URL="https://github.com/Domilopment/noctula/issues"
+IMAGE_BUG_SUPPORT_URL="https://github.com/Domilopment/noctula/issues"
+IMAGE_CODE_NAME="Nightfall"
+IMAGE_VERSION="${VERSION:-00.00000000}"
 
 OS_RELEASE="/usr/lib/os-release"
 
@@ -53,29 +53,29 @@ source /usr/lib/os-release
 # Rewrite os-release fields to reflect the Noctula branding and identity.
 cat > ${OS_RELEASE} << EOF
 NAME="${IMAGE_PRETTY_NAME}"
-VERSION="${VERSION}"
+VERSION="${IMAGE_VERSION}"
 RELEASE_TYPE="${RELEASE_TYPE}"
 ID=${IMAGE_PRETTY_NAME,,}
 ID_LIKE="${IMAGE_LIKE}"
 VERSION_ID=${FEDORA_MAJOR_VERSION}
-VERSION_CODENAME="${CODE_NAME^}"
-PRETTY_NAME="${IMAGE_PRETTY_NAME} (Version: ${VERSION})"
+VERSION_CODENAME="${IMAGE_CODE_NAME^}"
+PRETTY_NAME="${IMAGE_PRETTY_NAME} (Version: ${IMAGE_VERSION})"
 ANSI_COLOR="${ANSI_COLOR}"
 LOGO=${LOGO}
 CPE_NAME="cpe:/o:domilopment:${IMAGE_PRETTY_NAME,,}:${FEDORA_MAJOR_VERSION}"
 DEFAULT_HOSTNAME="${IMAGE_PRETTY_NAME,}"
-HOME_URL="${HOME_URL}"
-DOCUMENTATION_URL="${DOCUMENTATION_URL}"
-SUPPORT_URL="${SUPPORT_URL}"
-BUG_REPORT_URL="${BUG_SUPPORT_URL}"
+HOME_URL="${IMAGE_HOME_URL}"
+DOCUMENTATION_URL="${IMAGE_DOCUMENTATION_URL}"
+SUPPORT_URL="${IMAGE_SUPPORT_URL}"
+BUG_REPORT_URL="${IMAGE_BUG_SUPPORT_URL}"
 SUPPORT_END=${SUPPORT_END}
 VARIANT="${IMAGE_TAG^} Stream"
 VARIANT_ID=${IMAGE_NAME}
 OSTREE_VERSION='${OSTREE_VERSION}'
 BUILD_ID="${SHA_HEAD_SHORT}"
-BOOTLOADER_NAME="${IMAGE_PRETTY_NAME} (${VERSION})"
+BOOTLOADER_NAME="${IMAGE_PRETTY_NAME} (${IMAGE_VERSION})"
 IMAGE_ID="${IMAGE_NAME}"
-IMAGE_VERSION="${VERSION}"
+IMAGE_VERSION="${IMAGE_VERSION}"
 EOF
 
 # Ensure grub2-mkconfig uses "Noctula" as the distributor name.
