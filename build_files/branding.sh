@@ -24,7 +24,7 @@ if [[ "${IMAGE_NAME}" =~ nvidia ]]; then
     image_flavor="nvidia"
 fi
 
-cat >$IMAGE_INFO <<EOF
+cat >$IMAGE_INFO << EOF
 {
   "image-name": "$IMAGE_NAME",
   "image-flavor": "$image_flavor",
@@ -40,52 +40,46 @@ EOF
 # os-release branding
 # -----------------------------------------------------------------------------
 
-sed -i "s|^VARIANT_ID=.*|VARIANT_ID=$IMAGE_NAME|" /usr/lib/os-release
-sed -i "s|^PRETTY_NAME=.*|PRETTY_NAME=\"${IMAGE_PRETTY_NAME} (Version: ${VERSION})\"|" /usr/lib/os-release
-sed -i "s|^NAME=.*|NAME=\"$IMAGE_PRETTY_NAME\"|" /usr/lib/os-release
-sed -i "s|^HOME_URL=.*|HOME_URL=\"$HOME_URL\"|" /usr/lib/os-release
-sed -i "s|^DOCUMENTATION_URL=.*|DOCUMENTATION_URL=\"$DOCUMENTATION_URL\"|" /usr/lib/os-release
-sed -i "s|^SUPPORT_URL=.*|SUPPORT_URL=\"$SUPPORT_URL\"|" /usr/lib/os-release
-sed -i "s|^BUG_REPORT_URL=.*|BUG_REPORT_URL=\"$BUG_SUPPORT_URL\"|" /usr/lib/os-release
-sed -i "s|^CPE_NAME=.*|CPE_NAME=\"cpe:/o:domilopment:${IMAGE_PRETTY_NAME,}:${VERSION}\"|" /usr/lib/os-release
-sed -i "s|^DEFAULT_HOSTNAME=.*|DEFAULT_HOSTNAME=\"${IMAGE_PRETTY_NAME,}\"|" /usr/lib/os-release
+# Source the base `os-release` file, so we can fill in some fields that
+# can carry over to the new `os-release` file.
+# shellcheck disable=SC1091
+source /usr/lib/os-release
 
-if grep -q '^ID_LIKE=' /usr/lib/os-release; then
-  sed -i "s|^ID=.*|ID=${IMAGE_PRETTY_NAME,}|" /usr/lib/os-release
-  sed -i "s|^ID_LIKE=.*|ID_LIKE==\"${IMAGE_LIKE}\"|" /usr/lib/os-release
-else
-  sed -i "s|^ID=.*|ID=${IMAGE_PRETTY_NAME,}\nID_LIKE=\"${IMAGE_LIKE}\"|" /usr/lib/os-release
-fi
+# Rewrite os-release fields to reflect the Noctula branding and identity.
+tee /usr/lib/os-release << EOF
+NAME="${IMAGE_PRETTY_NAME}"
+VERSION="${VERSION}"
+RELEASE_TYPE=${RELEASE_TYPE}
+ID=${IMAGE_PRETTY_NAME,}
+ID_LIKE="${IMAGE_LIKE}"
+VERSION_ID=${VERSION_ID}
+VERSION_CODENAME="${CODE_NAME^}"
+PRETTY_NAME="${IMAGE_PRETTY_NAME} (Version: ${VERSION})"
+ANSI_COLOR="0;38;2;60;110;180"
+LOGO=fedora-logo-icon
+CPE_NAME="cpe:/o:domilopment:${IMAGE_PRETTY_NAME,}"
+DEFAULT_HOSTNAME="${IMAGE_PRETTY_NAME,}"
+HOME_URL="${HOME_URL}"
+DOCUMENTATION_URL="${DOCUMENTATION_URL}"
+SUPPORT_URL="${SUPPORT_URL}"
+BUG_REPORT_URL="${BUG_SUPPORT_URL}"
+SUPPORT_END=${SUPPORT_END}
+VARIANT="${VARIANT}"
+VARIANT_ID=${IMAGE_NAME}
+OSTREE_VERSION='${VERSION}'
+BUILD_ID="${SHA_HEAD_SHORT}"
+BOOTLOADER_NAME="${IMAGE_PRETTY_NAME} ${VERSION_PRETTY}"
+IMAGE_ID="${IMAGE_NAME}"
+IMAGE_VERSION="${VERSION}"
+EOF
 
-sed -i "/^REDHAT_BUGZILLA_PRODUCT=/d; /^REDHAT_BUGZILLA_PRODUCT_VERSION=/d; /^REDHAT_SUPPORT_PRODUCT=/d; /^REDHAT_SUPPORT_PRODUCT_VERSION=/d" /usr/lib/os-release
-sed -i "s|^VERSION_CODENAME=.*|VERSION_CODENAME=\"$CODE_NAME\"|" /usr/lib/os-release
-sed -i "s|^VERSION=.*|VERSION=\"${VERSION} (${BASE_IMAGE_NAME^})\"|" /usr/lib/os-release
-sed -i "s|^OSTREE_VERSION=.*|OSTREE_VERSION=\'${VERSION}\'|" /usr/lib/os-release
-
-if grep -q '^BUILD_ID=' /usr/lib/os-release; then
-  sed -i "s|^BUILD_ID=.*|BUILD_ID=\"$SHA_HEAD_SHORT\"|" /usr/lib/os-release
-else
-  echo "BUILD_ID=\"$SHA_HEAD_SHORT\"" >> /usr/lib/os-release
-fi
-
-if grep -q '^IMAGE_ID=' /usr/lib/os-release; then
-  sed -i "s|^IMAGE_ID=.*|IMAGE_ID=\"${IMAGE_NAME}\"|" /usr/lib/os-release
-else
-  echo "IMAGE_ID=\"${IMAGE_NAME}\"" >> /usr/lib/os-release
-fi
-
-if grep -q '^IMAGE_VERSION=' /usr/lib/os-release; then
-  sed -i "s|^IMAGE_VERSION=.*|IMAGE_VERSION=\"${VERSION}\"|" /usr/lib/os-release
-else
-  echo "IMAGE_VERSION=\"${VERSION}\"" >> /usr/lib/os-release
-fi
-
-ln -sf /usr/lib/os-release /etc/os-release
+# Ensure grub2-mkconfig uses "Noctula" as the distributor name.
+echo "${IMAGE_PRETTY_NAME} release ${FEDORA_MAJOR_VERSION} (${BASE_IMAGE_NAME^})" > /etc/system-release
 
 # Debugging
 cat /usr/lib/os-release
 
 # Fix issues caused by changing ID from fedora
-sed -i "s|^EFIDIR=.*|EFIDIR=\"fedora\"|" /usr/sbin/grub2-switch-to-blscfg
+sed -i 's|^EFIDIR=.*|EFIDIR="fedora"|' /usr/sbin/grub2-switch-to-blscfg
 
 echo "::endgroup::"
