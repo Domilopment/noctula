@@ -11,7 +11,7 @@ IMAGE_DOCUMENTATION_URL="https://github.com/Domilopment/noctula"
 IMAGE_SUPPORT_URL="https://github.com/Domilopment/noctula/issues"
 IMAGE_BUG_SUPPORT_URL="https://github.com/Domilopment/noctula/issues"
 IMAGE_CODE_NAME="Nightfall"
-IMAGE_VERSION="${VERSION:-00.00000000}"
+IMAGE_VERSION="${IMAGE_VERSION:-00.00000000}"
 
 OS_RELEASE="/usr/lib/os-release"
 

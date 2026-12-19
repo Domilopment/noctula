@@ -112,13 +112,14 @@ build $target_image=image_name $tag=default_tag:
     if [[ -z "$(git status -s)" ]]; then
         GIT_SHA=$(git rev-parse --short HEAD)
 
+        DATE=$(date +%Y%m%d)
         if [[ "${tag}" =~ stable ]]; then
-            image_version="${fedora_version}.$(date +%Y%m%d)-${GIT_SHA}"
+            image_version="${fedora_version}.${DATE}-${GIT_SHA}"
         else
-            image_version="${tag}-${fedora_version}.$(date +%Y%m%d)-${GIT_SHA}"
+            image_version="${tag}-${fedora_version}.${DATE}-${GIT_SHA}"
         fi
 
-        BUILD_ARGS+=("--build-arg" "VERSION=${image_version}")
+        BUILD_ARGS+=("--build-arg" "IMAGE_VERSION=${image_version}")
         BUILD_ARGS+=("--build-arg" "SHA_HEAD_SHORT=${GIT_SHA}")
 
         LABELS+=("--label" "io.artifacthub.package.readme-url=https://raw.githubusercontent.com/{{ repo_organization }}/{{ image_name }}/${GIT_SHA}/README.md")
