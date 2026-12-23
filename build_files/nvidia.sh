@@ -21,4 +21,12 @@ cat >> /usr/lib/systemd/system-preset/89-aurora-nvidia.preset << 'EOF'
 enable ublue-nvidia-flatpak-runtime-sync.service
 EOF
 
+# -- Copy nvidia-modeset.conf if present --
+# Ensure the modeset configuration is available in /usr/lib/modprobe.d
+# for early kernel module loading.
+if [[ -f "/etc/modprobe.d/nvidia-modeset.conf" ]]; then
+    echo "    Copying nvidia-modeset.conf to /usr/lib/modprobe.d..."
+    cp /etc/modprobe.d/nvidia-modeset.conf /usr/lib/modprobe.d/nvidia-modeset.conf
+fi
+
 echo "::endgroup::"
