@@ -14,7 +14,7 @@ INITRAMFS="/usr/lib/modules/${KERNEL_VERSION}/initramfs.img"
 TMP_OS_RELEASE=$(mktemp --tmpdir 'os-release-XXXXXXXXXX')
 OS_RELEASE="/usr/lib/os-release"
 cp "${OS_RELEASE}" "${TMP_OS_RELEASE}"
-sed -Ei -e '/^((OSTREE_)?(IMAGE_)?VERSION|PRETTY_NAME|BUILD_ID)=/d' "${OS_RELEASE}"
+sed -Ei -e '/^((OSTREE_)?(IMAGE_)?VERSION|PRETTY_NAME|BUILD_ID|BOOTLOADER_NAME|IMAGE_ID)=/d' "${OS_RELEASE}"
 
 DRACUT_NO_XATTR=1 /usr/bin/dracut \
   --kver "${KERNEL_VERSION}" \
